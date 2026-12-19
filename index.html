@@ -530,8 +530,36 @@ dialog { background: linear-gradient(160deg, rgba(255, 255, 255, .72), rgba(255,
 .admin { background: linear-gradient(150deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .2)); }
 .chip { background: rgba(255, 255, 255, .28); }
 input, select, textarea { background: rgba(255, 255, 255, .35); }
+
+/* MODO CELULAR: menos animaciones, letra más grande y botones más fáciles de tocar */
+.modebtn {
+  position: fixed; right: 14px; top: calc(env(safe-area-inset-top, 0px) + 14px); z-index: 50;
+  font: 700 13px/1 var(--font-display);
+  padding: 12px 16px; border-radius: 999px; border: 1px solid rgba(0,0,0,.25);
+  background: rgba(255,214,10,.92); color: #0a0a0a; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,.25);
+}
+body.mobile { font-size: 17px; }
+body.mobile body::before, body.mobile::before, body.mobile::after { animation: none !important; }
+body.mobile .floor { animation: none; }
+body.mobile .card, body.mobile .scard, body.mobile .admin, body.mobile dialog { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+body.mobile .card:hover, body.mobile .scard:hover { transform: none; }
+body.mobile .card::after { display: none; }
+body.mobile .grid { grid-template-columns: 1fr; gap: 18px; }
+body.mobile .sgrid { grid-template-columns: 1fr; }
+body.mobile .hero h1 { font-size: 3.2rem; transform: none; }
+body.mobile .bio { font-size: 1.15rem; }
+body.mobile .btn, body.mobile .chip { min-height: 48px; font-size: 15px; padding: 12px 18px; }
+body.mobile .chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; }
+body.mobile .card h3 { font-size: 26px; }
+body.mobile .card p, body.mobile .sbody p { font-size: 16px; }
+body.mobile .step { transform: none; }
+body.mobile .steps { grid-template-columns: 1fr; }
+body.mobile .hero-art { width: 85%; }
+body.mobile .page-logo { width: min(260px, 70%); }
 </style>
 
+<button class="modebtn" id="modeBtn" type="button" aria-label="Cambiar vista">Vista: Celular</button>
 <header class="hero">
   <div class="floor" aria-hidden="true"></div>
   <div class="wrap">
@@ -1037,6 +1065,22 @@ input, select, textarea { background: rgba(255, 255, 255, .35); }
   });
 
   draw();
+  // Vista celular / PC
+  (function () {
+    const b = document.getElementById("modeBtn");
+    let saved = null; try { saved = localStorage.getItem("fcview"); } catch (e) {}
+    const mobile = saved ? saved === "mobile" : window.innerWidth < 700;
+    function apply(m) {
+      document.body.classList.toggle("mobile", m);
+      b.textContent = m ? "Vista: PC" : "Vista: Celular";
+    }
+    apply(mobile);
+    b.addEventListener("click", () => {
+      const next = !document.body.classList.contains("mobile");
+      apply(next);
+      try { localStorage.setItem("fcview", next ? "mobile" : "pc"); } catch (e) {}
+    });
+  })();
   startStatic();
 })();
 </script>
