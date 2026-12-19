@@ -401,7 +401,9 @@ input, select, textarea {
   background: rgba(255, 255, 255, .28);
   border: 1px solid rgba(255, 255, 255, .6);
 }
-.footer { border-top: 1px solid rgba(255, 255, 255, .25); color: rgba(255,255,255,.6); }
+.footer { border-top: 1px solid rgba(0, 0, 0, .18); color: rgba(20,20,20,.7); }
+.kicker { color: var(--ink); }
+.socials a { color: var(--ink); }
 .bar { padding-top: 40px; }
 body::before {
   content: "";
@@ -877,7 +879,7 @@ input, select, textarea { background: rgba(255, 255, 255, .35); }
   }
 
   const form = document.getElementById("adminForm");
-  form.addEventListener("submit", async (e) => {
+  if (form) form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = document.getElementById("saveBtn");
     if (!assets || !dbRef) { setAdminMsg("Esta vista no puede guardar plugins.", true); return; }
@@ -915,7 +917,7 @@ input, select, textarea { background: rgba(255, 255, 255, .35); }
     }
   });
 
-  document.getElementById("linkForm").addEventListener("submit", async (e) => {
+  if (document.getElementById("linkForm")) document.getElementById("linkForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const msg = document.getElementById("linkMsg");
     const f = new FormData(e.target);
