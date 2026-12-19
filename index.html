@@ -557,6 +557,17 @@ body.mobile .step { transform: none; }
 body.mobile .steps { grid-template-columns: 1fr; }
 body.mobile .hero-art { width: 85%; }
 body.mobile .page-logo { width: min(260px, 70%); }
+
+/* ===== SECTOR DONACIONES ===== */
+.donar { margin: 56px 0 8px; padding: 28px 26px; border-radius: var(--r-lg); background: linear-gradient(150deg, rgba(255,255,255,.7), rgba(255,255,255,.4)); border: 1px solid rgba(255,255,255,.9); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: 0 24px 50px -18px rgba(0,0,0,.3), inset 0 1px 0 #fff; }
+.donar h2 { font: 800 26px/1.15 var(--font-display); margin: 0 0 10px; letter-spacing: -0.02em; }
+.donar p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+.donar .dgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.donar .dbox { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: var(--r-md); background: rgba(255,255,255,.55); border: 1px solid rgba(0,0,0,.08); }
+.donar .dbox strong { font: 700 16px/1.2 var(--font-display); }
+.donar .alias { font: 700 17px/1.2 var(--font-display); word-break: break-all; background: var(--yellow); border-radius: 12px; padding: 10px 12px; }
+.donar .dbtn { display: inline-block; text-align: center; padding: 12px 16px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 15px/1 var(--font-display); text-decoration: none; }
+.donar .dbtn:hover { background: var(--yellow); color: var(--ink); }
 </style>
 
 <button class="modebtn" id="modeBtn" type="button" aria-label="Cambiar vista">Vista: Celular</button>
@@ -593,6 +604,22 @@ body.mobile .page-logo { width: min(260px, 70%); }
     <p class="empty" id="sempty" hidden>Todavía no hay samples cargados.</p>
   </section>
 
+
+  <section class="donar" id="donar" aria-labelledby="donar-t">
+    <h2 id="donar-t">Donaciones</h2>
+    <p>Todo lo que está en esta página es gratis. Si querés contribuir con mi esfuerzo, podés donar. ¡Gracias!</p>
+    <div class="dgrid">
+      <div class="dbox">
+        <strong>Mercado Pago</strong>
+        <span class="alias" id="alias">facucollante2106</span>
+        <button class="btn dark" id="copyAlias" type="button">Copiar alias</button>
+      </div>
+      <div class="dbox">
+        <strong>PayPal</strong>
+        <a class="dbtn" href="https://paypal.me/Facucollante" target="_blank" rel="noopener">Donar con PayPal</a>
+      </div>
+    </div>
+  </section>
 
   <footer class="footer social">
     <p class="kicker">FACU COLLANTE</p>
@@ -1082,5 +1109,16 @@ body.mobile .page-logo { width: min(260px, 70%); }
     });
   })();
   startStatic();
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('copyAlias'); if (!b) return;
+  b.addEventListener('click', function () {
+    var t = document.getElementById('alias').textContent;
+    try {
+      navigator.clipboard.writeText(t).then(function () { b.textContent = '¡Copiado!'; }, function () { b.textContent = 'Copiá: ' + t; });
+    } catch (e) { b.textContent = 'Copiá: ' + t; }
+  });
 })();
 </script>
