@@ -568,6 +568,16 @@ body.mobile .page-logo { width: min(260px, 70%); }
 .donar .alias { font: 700 17px/1.2 var(--font-display); word-break: break-all; background: var(--yellow); border-radius: 12px; padding: 10px 12px; }
 .donar .dbtn { display: inline-block; text-align: center; padding: 12px 16px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 15px/1 var(--font-display); text-decoration: none; }
 .donar .dbtn:hover { background: var(--yellow); color: var(--ink); }
+
+/* ===== REDES: más grandes que donaciones, con logo ===== */
+.donar { padding: 20px 22px; margin-top: 40px; }
+.donar h2 { font-size: 22px; }
+.donar .dbox { padding: 14px; }
+.footer.social { padding-top: 8px; }
+.socials { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px !important; margin: 18px 0 !important; }
+.socials a { display: flex !important; align-items: center; gap: 14px; padding: 18px 20px !important; font: 800 19px/1 var(--font-display) !important; border-radius: var(--r-md) !important; }
+.socials a svg { width: 40px; height: 40px; flex: 0 0 40px; }
+.socials a:hover { transform: translateY(-4px) rotate(-1deg) !important; }
 </style>
 
 <button class="modebtn" id="modeBtn" type="button" aria-label="Cambiar vista">Vista: Celular</button>
@@ -624,11 +634,10 @@ body.mobile .page-logo { width: min(260px, 70%); }
   <footer class="footer social">
     <p class="kicker">FACU COLLANTE</p>
     <nav class="socials" aria-label="Redes sociales">
-      <a href="https://www.instagram.com/facux_collante" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@facux_collante" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.facebook.com/share/1FKV67X2x2/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://youtube.com/@facucollante2106" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://biolink.info/facux_collante" target="_blank" rel="noopener">Biolink</a>
+      <a href="https://youtube.com/@facucollante2106" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="10" width="44" height="28" rx="9" fill="#ff0000"/><path d="M19.5 17.5v13l11-6.5z" fill="#fff"/></svg><span>YouTube</span></a>
+      <a href="https://www.instagram.com/facux_collante" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffd600"/><stop offset=".5" stop-color="#ff0069"/><stop offset="1" stop-color="#7638fa"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#ig)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg><span>Instagram</span></a>
+      <a href="https://www.tiktok.com/@facux_collante" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="12" fill="#0a0a0a"/><path d="M26 12h5c.4 4 3 6.8 7 7v5c-2.6 0-5-.8-7-2.2V32a9 9 0 1 1-9-9h1v5h-1a4 4 0 1 0 4 4z" fill="#fff"/><path d="M26 12h5c.4 4 3 6.8 7 7v5c-2.6 0-5-.8-7-2.2" fill="none" stroke="#25f4ee" stroke-width="1.6" transform="translate(-1.2,-1.2)" opacity=".9"/></svg><span>TikTok</span></a>
+      <a href="https://www.facebook.com/share/1FKV67X2x2/" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#1877f2"/><path d="M26.6 38V26.9h3.7l.6-4.3h-4.3v-2.7c0-1.2.4-2.1 2.1-2.1h2.3V14.1c-.4-.1-1.7-.2-3.3-.2-3.2 0-5.4 2-5.4 5.6v3.1h-3.6v4.3h3.6V38z" fill="#fff"/></svg><span>Facebook</span></a>
     </nav>
     <p class="note">FC Proyects · Plugins VST3 hechos con JUCE.</p>
   </footer>
